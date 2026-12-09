@@ -1,51 +1,68 @@
-function toggleDarkMode() {
-    isDarkMode = true;
-    updateTheme();
+const root = document.documentElement;
+const themeToggle = document.querySelector(".theme-toggle");
+const menuToggle = document.querySelector(".menu-toggle");
+const navigation = document.querySelector("#primary-navigation");
+const filterButtons = document.querySelectorAll(".filter-button");
+const projectCards = document.querySelectorAll(".project-card");
+const projectCount = document.querySelector("#project-count");
+const yearLabel = document.querySelector("#current-year");
+
+const savedTheme = localStorage.getItem("portfolio-theme");
+const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  themeToggle.setAttribute("aria-label", `Switch to ${theme === "dark" ? "light" : "dark"} theme`);
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#191b18" : "#f5f4ed");
+  localStorage.setItem("portfolio-theme", theme);
 }
 
-function toggleLightMode() {
-    isDarkMode = false;
-    updateTheme();
-}
+setTheme(savedTheme || preferredTheme);
 
-function updateTheme() {
-    const newTheme = isDarkMode ? 'dark' : 'light';
+themeToggle.addEventListener("click", () => {
+  setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+});
 
-    document.body.dataset.bsTheme = newTheme;
-    const navElement = document.querySelector('nav');
-    navElement.classList.toggle('bg-dark', isDarkMode);
+menuToggle.addEventListener("click", () => {
+  const isExpanded = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!isExpanded));
+  navigation.classList.toggle("is-open", !isExpanded);
+});
 
-    const bodyDiv = document.getElementById('body');
-    bodyDiv.classList.toggle('bg-dark', isDarkMode);
+navigation.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    menuToggle.setAttribute("aria-expanded", "false");
+    navigation.classList.remove("is-open");
+  });
+});
 
-    const contactDiv = document.getElementById('contact');
-    contactDiv.classList.toggle('bg-dark', isDarkMode);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+    menuToggle.setAttribute("aria-expanded", "false");
+    navigation.classList.remove("is-open");
+    menuToggle.focus();
+  }
+});
 
-    const contactCard = document.getElementById('contact-card');
-    contactCard.classList.toggle('bg-dark', isDarkMode);
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const filter = button.dataset.filter;
+    let visibleCount = 0;
 
-    const contactCard1 = document.getElementById('contact-card1');
-    contactCard1.classList.toggle('bg-dark', isDarkMode);
+    filterButtons.forEach((filterButton) => {
+      const isActive = filterButton === button;
+      filterButton.classList.toggle("is-active", isActive);
+      filterButton.setAttribute("aria-pressed", String(isActive));
+    });
 
-    var img = document.getElementById('darkmode');
-    img.src = isDarkMode ? 'sun.svg' : 'moon.svg';
-}
-function toggleManualMode() {
-    isDarkMode = !isDarkMode;
-    updateTheme();
-}
-// Check if the user prefers dark mode
-const darkModeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    projectCards.forEach((card) => {
+      const isVisible = filter === "all" || card.dataset.category === filter;
+      card.hidden = !isVisible;
+      visibleCount += Number(isVisible);
+    });
 
-// Function to handle changes in the user's preferred color scheme
-function handleDarkModeChange(event) {
-    isDarkMode = event.matches;
-    updateTheme();
-}
+    projectCount.textContent = `${String(visibleCount).padStart(2, "0")} PROJECTS`;
+  });
+});
 
-// Attach the handler to the media query
-darkModeMediaQuery.addEventListener('change', handleDarkModeChange);
-
-// Initial check to see if the user currently prefers dark mode
-handleDarkModeChange(darkModeMediaQuery);
-
+yearLabel.textContent = new Date().getFullYear();

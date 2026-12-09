@@ -1,15 +1,15 @@
-# My Portfolio
+# Showunmi Olorunfemi — Portfolio
 
-Hello I'm Showunmi Femi from Lagos ,Nigeria and I'm a front-end web developer.
+A responsive, static portfolio for GitHub Pages, presenting my work as a software engineer, finance and data analyst, and founder of Showverse.
 
-This is my portfolio website I built with **HTML,CSS and Bootstrap 5**.I'm fully proficient in **HTML,CSS,Javascript,Bootstrap 5 and React.JS.**
+## What's inside
 
-I have proven ability to collaborate effectively with other developers, optimizing user experience, eager to tackle more complex problems and ready to help team achieve company goals.
+- Showverse company profile, linked to the live platform without a private source-code link
+- OFI Sustainability Finance operations portal, linked to its live deployment
+- Selected projects linked to their public GitHub repositories and live demos where available
+- Responsive project filters, mobile navigation and a saved light/dark theme
+- Coordinated SVG, PNG and ICO favicons
+- Downloadable CV: `Showunmi_Olorunfemi_CV.pdf`
+- Contact links and background information
 
-I'm currently searching for a new career opportunity in the web development industry as a Senior front end developer.
-
-Contact Me
-
-E-mail- showunmifemi7@gmail.com
-
-Phone no/whatsapp - +234 8104261674   
+The site uses plain HTML, CSS and JavaScript. No build step or package installation is required; open `index.html` locally or publish the repository with GitHub Pages.
